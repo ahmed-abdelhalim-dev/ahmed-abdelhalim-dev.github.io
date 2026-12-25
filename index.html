@@ -103,6 +103,25 @@ html[lang="ar"] .section-h{letter-spacing:0}
 .linkrow .note{color:var(--muted);font-size:.86rem}
 .how li{margin:7px 0}
 footer{margin-top:44px;color:var(--muted);font-size:.86rem;border-top:1px solid var(--line);padding-top:16px}
+.cta-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:18px 0 0}
+.btn{display:inline-block;padding:10px 18px;border-radius:9px;font-weight:700;text-decoration:none;border:1.5px solid var(--accent);color:var(--accent);transition:transform .15s ease,box-shadow .15s ease}
+.btn.primary{background:var(--accent);color:var(--surface)}
+.btn:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(31,58,99,.22)}
+.cta-note{color:var(--muted);font-size:.85rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:22px 0 0}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;text-align:center}
+.stat b{display:block;font-size:1.5rem;color:var(--accent);line-height:1.2}
+.stat span{color:var(--muted);font-size:.82rem}
+.card{transition:transform .18s ease,box-shadow .18s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(16,24,40,.09)}
+.outcome{margin-top:12px;font-size:.92rem;font-weight:600;color:var(--ok)}
+.shot img{cursor:zoom-in}
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+.lightbox{position:fixed;inset:0;background:rgba(10,14,20,.88);display:none;align-items:center;justify-content:center;z-index:50;padding:24px;cursor:zoom-out}
+.lightbox.open{display:flex}
+.lightbox img{max-width:min(1100px,96vw);max-height:92vh;border-radius:10px}
+@media (prefers-reduced-motion: reduce){.reveal{opacity:1;transform:none;transition:none}.card,.btn{transition:none}}
 </style>
 </head>
 <body>
@@ -120,6 +139,19 @@ footer{margin-top:44px;color:var(--muted);font-size:.86rem;border-top:1px solid 
   </header>
   <p class="intro">System administrator with 15 years across IT support, networks and infrastructure (MCSA, CCNA). Since 2025 I deliver software for real businesses through Wills IT Smart Solutions, using Claude Code as my development environment: web apps, Windows products, offline tools, video automation and network utilities — planned in phases, tested locally, then shipped to real users.</p>
 
+  <div class="cta-row">
+    <a class="btn primary" href="https://script.google.com/macros/s/AKfycbzHNUi909nxPif1Gpfpl4By9EvtFGVqjY3y3FejZz4gV_1smsLaYyPyK8vL0eNP--ss/exec" rel="noopener">Try the live demo</a>
+    <a class="btn" href="cv-ahmed-mahmoud-en.pdf">Download CV (PDF)</a>
+    <span class="cta-note">Demo sign-in: <b>demo</b> / <b>demo1234</b></span>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>15+</b><span>years in IT</span></div>
+    <div class="stat"><b>8</b><span>projects built with Claude Code</span></div>
+    <div class="stat"><b>2</b><span>Windows products at client sites</span></div>
+    <div class="stat"><b>1</b><span>live web app — try it now</span></div>
+  </div>
+
   <h2 class="section-h">Projects built with Claude Code</h2>
 
   <div class="card">
@@ -131,6 +163,7 @@ footer{margin-top:44px;color:var(--muted);font-size:.86rem;border-top:1px solid 
       <li>Commission engine: monthly targets by hire date, tiered rates with management approval and photo proof of collections, and a monthly statement screen.</li>
       <li>Deployed live on Google with the clasp CLI and versioned deployments; rolled out to the team with a QR code. Diagnosed and solved a Google account-trust block by migrating the deployment between accounts.</li>
     </ul>
+    <p class="outcome">✓ In daily use by the sales team — and you can try it yourself below.</p>
     <figure class="shot"><img src="shot-sales.png" alt="Sales tracker admin dashboard showing KPIs, alerts and pipeline — sample data" loading="lazy">
       <figcaption>The admin dashboard — captured from the local test build, sample data only.</figcaption></figure>
     <div class="linkrow">
@@ -149,6 +182,7 @@ footer{margin-top:44px;color:var(--muted);font-size:.86rem;border-top:1px solid 
       <li>Commercial licensing across 3 generations, now ECDSA P-256 machine-locked activation keys, with the vendor key-generator kept strictly separate for security.</li>
       <li>Production hardening: long-run streaming stability, an H.264 black-screen fix on DVRs, a Windows-service guardian against task-kill; GitHub repos with CI builds and tagged releases; running with a real client on Dahua DVRs.</li>
     </ul>
+    <p class="outcome">✓ Recording employee screens at a real client site, around the clock.</p>
     <div class="tools"><span>Claude Code</span><span>C# / WPF (.NET 8)</span><span>RTSP / ONVIF</span><span>MediaMTX</span><span>FFmpeg</span><span>GitHub Actions</span><span>ECDSA licensing</span></div>
   </div>
 
@@ -171,6 +205,7 @@ footer{margin-top:44px;color:var(--muted);font-size:.86rem;border-top:1px solid 
       <li>AI reading of handwritten Arabic invoices: Gemini free tier by default with an automatic model fallback chain, Claude as a paid option.</li>
       <li>Runs with no server and no installation; data stays on the client's machine in IndexedDB.</li>
     </ul>
+    <p class="outcome">✓ Months of paper invoices became clean customer statements in Excel.</p>
     <div class="tools"><span>Claude Code</span><span>Preact</span><span>IndexedDB</span><span>ExcelJS</span><span>esbuild</span><span>Gemini API</span><span>Claude API</span></div>
   </div>
 
@@ -183,7 +218,7 @@ footer{margin-top:44px;color:var(--muted);font-size:.86rem;border-top:1px solid 
       <li>Animated captions positioned under the speaker's chin per shoot, studio-voice audio chain, color grading presets, and local AI background removal (RVM ONNX).</li>
       <li>Everything editable from Remotion Studio by a non-programmer, with a one-click start script.</li>
     </ul>
-    <figure class="shot tall"><img src="shot-reel.jpg" alt="A frame from a finished reel with animated Arabic captions" loading="lazy">
+    <figure class="shot tall"><img src="shot-reel.webp" alt="A frame from a finished reel with animated Arabic captions" loading="lazy">
       <figcaption>A frame from a finished reel — animated captions placed automatically under the speaker.</figcaption></figure>
     <div class="tools"><span>Claude Code</span><span>Remotion</span><span>React</span><span>Node.js</span><span>FFmpeg</span><span>whisper.cpp</span><span>ONNX</span></div>
   </div>
@@ -198,6 +233,7 @@ footer{margin-top:44px;color:var(--muted);font-size:.86rem;border-top:1px solid 
     </ul>
     <figure class="shot"><img src="shot-tenda.png" alt="The interactive bilingual implementation guide for router-level blocking" loading="lazy">
       <figcaption>The interactive implementation guide — offline, bilingual, with per-client progress tracking.</figcaption></figure>
+    <p class="outcome">✓ Platforms blocked on every device at two businesses — WhatsApp untouched.</p>
     <div class="tools"><span>Claude Code</span><span>Networking</span><span>DNS / TLS / QUIC</span><span>C# / .NET</span><span>PowerShell</span><span>pktmon</span></div>
   </div>
 
@@ -248,6 +284,19 @@ footer{margin-top:44px;color:var(--muted);font-size:.86rem;border-top:1px solid 
   </header>
   <p class="intro">مسؤول أنظمة بخبرة 15 سنة في الدعم الفني والشبكات والبنية التحتية (MCSA وCCNA). منذ 2025 أقدّم حلول برمجية لشركات حقيقية من خلال Wills IT Smart Solutions، باستخدام Claude Code كبيئة تطوير: تطبيقات ويب، منتجات Windows، أدوات أوفلاين، أتمتة فيديو، وأدوات شبكات — تخطيط على مراحل، واختبار محلي، ثم تسليم لمستخدمين حقيقيين.</p>
 
+  <div class="cta-row">
+    <a class="btn primary" href="https://script.google.com/macros/s/AKfycbzHNUi909nxPif1Gpfpl4By9EvtFGVqjY3y3FejZz4gV_1smsLaYyPyK8vL0eNP--ss/exec" rel="noopener">جرّب الديمو لايف</a>
+    <a class="btn" href="cv-ahmed-mahmoud-en.pdf">تحميل السيرة الذاتية (PDF)</a>
+    <span class="cta-note">دخول الديمو: <b>demo</b> / <b>demo1234</b></span>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b>+15</b><span>سنة في مجال الـ IT</span></div>
+    <div class="stat"><b>8</b><span>مشاريع منفذة بـ Claude Code</span></div>
+    <div class="stat"><b>2</b><span>منتجات Windows عند عملاء</span></div>
+    <div class="stat"><b>1</b><span>تطبيق ويب لايف — جرّبه الآن</span></div>
+  </div>
+
   <h2 class="section-h">مشاريع منفذة بـ Claude Code</h2>
 
   <div class="card">
@@ -259,6 +308,7 @@ footer{margin-top:44px;color:var(--muted);font-size:.86rem;border-top:1px solid 
       <li>محرك عمولات: تارجت شهري حسب تاريخ التعيين، شرائح نسب مع اعتماد الإدارة وصورة إثبات للتحصيل، وشاشة كشف شهري.</li>
       <li>منشور لايف على جوجل عبر clasp CLI بإصدارات نشر موثقة، وتم توزيعه على الفريق بـ QR code، مع تشخيص وحل مشكلة حجب من جوجل بنقل النشر بين حسابين.</li>
     </ul>
+    <p class="outcome">✓ مستخدم يوميًا من فريق المبيعات — وتقدر تجرّبه بنفسك تحت.</p>
     <figure class="shot"><img src="shot-sales.png" alt="لوحة تحكم متابعة المبيعات ببيانات وهمية" loading="lazy">
       <figcaption>لوحة تحكم المدير — من نسخة الاختبار المحلية ببيانات وهمية فقط.</figcaption></figure>
     <div class="linkrow">
@@ -277,6 +327,7 @@ footer{margin-top:44px;color:var(--muted);font-size:.86rem;border-top:1px solid 
       <li>نظام ترخيص تجاري على 3 أجيال، حاليًا مفاتيح تفعيل ECDSA P-256 مقفولة على الجهاز، مع فصل أمني كامل لأداة توليد المفاتيح.</li>
       <li>تقوية إنتاجية: حل توقف البث في التشغيل الطويل، حل الشاشة السوداء على الـ DVR، وحارس Windows Service ضد إغلاق البرنامج؛ مستودعات GitHub بـ CI وإصدارات رسمية؛ شغال عند عميل حقيقي على أجهزة Dahua.</li>
     </ul>
+    <p class="outcome">✓ بيسجل شاشات الموظفين عند عميل حقيقي على مدار الساعة.</p>
     <div class="tools"><span>Claude Code</span><span>C# / WPF (.NET 8)</span><span>RTSP / ONVIF</span><span>MediaMTX</span><span>FFmpeg</span><span>GitHub Actions</span><span>ECDSA licensing</span></div>
   </div>
 
@@ -299,6 +350,7 @@ footer{margin-top:44px;color:var(--muted);font-size:.86rem;border-top:1px solid 
       <li>قراءة AI للفواتير المكتوبة بخط اليد بالعربية: Gemini بالخطة المجانية افتراضيًا مع سلسلة بدائل تلقائية بين الموديلات، وClaude كخيار مدفوع.</li>
       <li>يعمل بدون سيرفر وبدون تثبيت؛ البيانات تبقى على جهاز العميل في IndexedDB.</li>
     </ul>
+    <p class="outcome">✓ شهور من الفواتير الورقية بقت كشوف حساب منظمة في Excel.</p>
     <div class="tools"><span>Claude Code</span><span>Preact</span><span>IndexedDB</span><span>ExcelJS</span><span>esbuild</span><span>Gemini API</span><span>Claude API</span></div>
   </div>
 
@@ -311,7 +363,7 @@ footer{margin-top:44px;color:var(--muted);font-size:.86rem;border-top:1px solid 
       <li>كابشنز متحركة تحت ذقن المتحدث حسب كل تصوير، معالجة صوت استوديو، فلاتر تدريج ألوان، وقص خلفية بالـ AI محليًا (RVM ONNX).</li>
       <li>كل شيء قابل للتعديل من Remotion Studio لغير المبرمجين، مع ملف تشغيل بضغطة واحدة.</li>
     </ul>
-    <figure class="shot tall"><img src="shot-reel.jpg" alt="فريم من ريل جاهز بكابشنز عربية متحركة" loading="lazy">
+    <figure class="shot tall"><img src="shot-reel.webp" alt="فريم من ريل جاهز بكابشنز عربية متحركة" loading="lazy">
       <figcaption>فريم من ريل جاهز — الكابشنز المتحركة بتتحط أوتوماتيك تحت المتحدث.</figcaption></figure>
     <div class="tools"><span>Claude Code</span><span>Remotion</span><span>React</span><span>Node.js</span><span>FFmpeg</span><span>whisper.cpp</span><span>ONNX</span></div>
   </div>
@@ -326,6 +378,7 @@ footer{margin-top:44px;color:var(--muted);font-size:.86rem;border-top:1px solid 
     </ul>
     <figure class="shot"><img src="shot-tenda.png" alt="دليل التنفيذ التفاعلي ثنائي اللغة لحجب المنصات على الراوتر" loading="lazy">
       <figcaption>دليل التنفيذ التفاعلي — أوفلاين، ثنائي اللغة، بمتابعة تقدم لكل عميل.</figcaption></figure>
+    <p class="outcome">✓ المنصات محجوبة على كل الأجهزة في موقعين — وWhatsApp شغال بالكامل.</p>
     <div class="tools"><span>Claude Code</span><span>Networking</span><span>DNS / TLS / QUIC</span><span>C# / .NET</span><span>PowerShell</span><span>pktmon</span></div>
   </div>
 
@@ -386,6 +439,24 @@ footer{margin-top:44px;color:var(--muted);font-size:.86rem;border-top:1px solid 
   var saved=null;
   try{saved=localStorage.getItem('portfolio-lang');}catch(e){}
   if(saved==='ar')apply('ar');
+})();
+(function(){
+  var lb=document.createElement('div');lb.className='lightbox';
+  var lbi=document.createElement('img');lbi.alt='';lb.appendChild(lbi);
+  document.body.appendChild(lb);
+  lb.addEventListener('click',function(){lb.classList.remove('open');lbi.src='';});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){lb.classList.remove('open');lbi.src='';}});
+  document.addEventListener('click',function(e){
+    var t=e.target;
+    if(t&&t.tagName==='IMG'&&t.closest('.shot')){lbi.src=t.src;lb.classList.add('open');}
+  });
+  if('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    var els=document.querySelectorAll('.card,.stats');
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(en){if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target);}});
+    },{threshold:.08});
+    els.forEach(function(el){el.classList.add('reveal');io.observe(el);});
+  }
 })();
 </script>
 </body>
