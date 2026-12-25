@@ -4,6 +4,18 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ahmed Mahmoud portfolio</title>
+<meta name="description" content="Ahmed Mahmoud — System Administrator & AI-powered application developer (Claude Code). Eight production projects: a live sales tracker you can try now, Windows DVR products at client sites, network tooling and video automation.">
+<meta name="theme-color" content="#0a0e16">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ahmed Mahmoud — System Administrator × AI App Developer">
+<meta property="og:description" content="Eight real projects built with Claude Code — including a live web app you can try right now (demo / demo1234).">
+<meta property="og:url" content="https://ahmed-abdelhalim-dev.github.io/">
+<meta property="og:image" content="https://ahmed-abdelhalim-dev.github.io/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://ahmed-abdelhalim-dev.github.io/og.jpg">
+<link rel="icon" type="image/png" href="favicon.png">
 <meta name="claude:search" content="Portfolio of Ahmed Mahmoud, a system administrator who builds production applications with Claude Code. Dark ink-and-brass design with a split-identity hero, animated stats, a skills marquee, featured project rows with screenshots and a live demo. It lists eight real projects, including a live sales tracking web app, a PC-to-DVR screen documentation suite, a cashier program, an AI invoice ledger, an automated video editing pipeline and a network content-control suite. English and Arabic language switch.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -71,7 +83,18 @@ a{color:var(--blue)}
 .eyebrow{font-size:.74rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);margin:0 0 14px}
 html[lang="ar"] .eyebrow{letter-spacing:.06em}
 h1{margin:0;font-size:clamp(2.7rem,7.4vw,4.6rem);font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;
-  background:linear-gradient(180deg,#ffffff,#c3cfe6);-webkit-background-clip:text;background-clip:text;color:transparent}
+  background:linear-gradient(100deg,#ffffff 22%,#c9d4ea 38%,#f0cd8a 50%,#ffffff 62%,#ffffff);
+  background-size:240% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:riseIn .85s .12s backwards, sheen 8s 1s linear infinite}
+@keyframes sheen{from{background-position:120% 0}to{background-position:-120% 0}}
+@keyframes riseIn{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:none}}
+.hero .eyebrow{animation:riseIn .7s .04s backwards}
+.hero .duo{animation:riseIn .75s .2s backwards}
+.hero .intro{animation:riseIn .75s .32s backwards}
+.hero .cta-row{animation:riseIn .75s .44s backwards}
+.hero .stats{animation:riseIn .75s .56s backwards}
+.cutout{animation:cutRise .95s .15s backwards}
+@keyframes cutRise{from{opacity:0;transform:translateY(55px)}to{opacity:1;transform:none}}
 .duo{margin:16px 0 0;font-size:clamp(1.02rem,2.3vw,1.4rem);font-weight:600;color:var(--text)}
 .duo .x{color:var(--muted);margin:0 10px;font-weight:400}
 .duo .b{background:linear-gradient(90deg,var(--brass),var(--brass-2));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -80,7 +103,11 @@ h1{margin:0;font-size:clamp(2.7rem,7.4vw,4.6rem);font-weight:800;line-height:1.0
 .intro{color:var(--muted);max-width:60ch;margin:18px 0 0;font-size:1.02rem}
 .cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:26px 0 0}
 .btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:700;text-decoration:none;
-  border:1.5px solid var(--line);color:var(--text);transition:border-color .2s;will-change:transform}
+  border:1.5px solid var(--line);color:var(--text);transition:border-color .2s;will-change:transform;
+  position:relative;overflow:hidden}
+.btn::after{content:"";position:absolute;top:0;left:-80%;width:45%;height:100%;transform:skewX(-20deg);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.38),transparent);transition:left .55s ease;pointer-events:none}
+.btn:hover::after{left:135%}
 .btn.primary{background:linear-gradient(135deg,var(--brass),#cf9a3b);border-color:transparent;color:#17120a;
   box-shadow:0 10px 30px rgba(227,179,85,.22)}
 .btn:hover{border-color:var(--brass)}
@@ -111,9 +138,19 @@ h1{margin:0;font-size:clamp(2.7rem,7.4vw,4.6rem);font-weight:800;line-height:1.0
   background:rgba(17,24,39,.78);border:1px solid var(--line);border-radius:999px;padding:6px 13px;color:var(--text);
   animation:floaty 6s ease-in-out infinite}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.dust{position:absolute;bottom:8%;width:4px;height:4px;border-radius:50%;background:rgba(240,205,138,.7);
+  filter:blur(.4px);opacity:0;pointer-events:none;animation:floatUp linear infinite}
+@keyframes floatUp{0%{opacity:0;transform:translateY(0) scale(.6)}12%{opacity:.85}60%{opacity:.5}100%{opacity:0;transform:translateY(-340px) scale(1.2)}}
+.curdot{position:fixed;left:0;top:0;width:7px;height:7px;border-radius:50%;background:var(--brass);
+  z-index:90;pointer-events:none;transform:translate(-50%,-50%)}
+.curring{position:fixed;left:0;top:0;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(227,179,85,.5);
+  z-index:90;pointer-events:none;transform:translate(-50%,-50%);transition:width .2s,height .2s,border-color .2s}
+.curring.on{width:60px;height:60px;border-color:rgba(240,205,138,.95)}
 
 /* marquee */
-.marq{overflow:hidden;border-block:1px solid var(--line);padding:15px 0;margin:62px 0 0;white-space:nowrap;direction:ltr}
+.marq{overflow:hidden;border-block:1px solid rgba(227,179,85,.22);padding:15px 0;margin:70px -24px 0;white-space:nowrap;direction:ltr;
+  transform:rotate(-1.2deg);background:linear-gradient(90deg,var(--bg2),rgba(19,26,42,.25) 50%,var(--bg2))}
+.marq:hover .track{animation-play-state:paused}
 .marq .track{display:inline-block;animation:slide 30s linear infinite}
 .marq span{margin:0 16px;color:var(--muted);font-weight:600;font-size:.88rem;letter-spacing:.06em}
 .marq .dot{color:var(--brass)}
@@ -123,7 +160,10 @@ h1{margin:0;font-size:clamp(2.7rem,7.4vw,4.6rem);font-weight:800;line-height:1.0
 .sec{display:flex;align-items:baseline;gap:16px;margin:84px 0 34px}
 .sec .no{font-size:.82rem;font-weight:800;letter-spacing:.24em;color:var(--brass)}
 .sec h2{margin:0;font-size:clamp(1.55rem,3.6vw,2.25rem);font-weight:800;letter-spacing:-.01em;text-wrap:balance}
-.sec::after{content:"";flex:1;height:1px;background:var(--line);align-self:center}
+.sec::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--brass),var(--line));align-self:center;
+  transform:scaleX(.15);transform-origin:left;transition:transform 1.1s ease .15s}
+html[dir="rtl"] .sec::after{transform-origin:right;background:linear-gradient(-90deg,var(--brass),var(--line))}
+.sec.in::after{transform:scaleX(1)}
 
 /* featured rows */
 .feat{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;margin:0 0 64px}
@@ -155,9 +195,12 @@ h1{margin:0;font-size:clamp(2.7rem,7.4vw,4.6rem);font-weight:800;line-height:1.0
 /* spotlight (WATHIQ) */
 .spot{position:relative;border:1px solid var(--line);border-radius:22px;padding:30px 30px 26px;margin:0 0 64px;
   background:linear-gradient(135deg, rgba(227,179,85,.07), transparent 40%), var(--surface);overflow:hidden}
-.spot::before{content:"";position:absolute;inset:-1px;border-radius:22px;padding:1px;pointer-events:none;
-  background:linear-gradient(135deg, rgba(227,179,85,.55), transparent 45%);
-  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude}
+@property --ang{syntax:'<angle>';initial-value:0deg;inherits:false}
+.spot::before{content:"";position:absolute;inset:-1px;border-radius:22px;padding:1.5px;pointer-events:none;
+  background:conic-gradient(from var(--ang) at 50% 50%, rgba(227,179,85,.7), transparent 25%, transparent 50%, rgba(227,179,85,.25) 75%, rgba(227,179,85,.7));
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;
+  animation:borderRot 7s linear infinite}
+@keyframes borderRot{to{--ang:360deg}}
 .specs{display:flex;flex-wrap:wrap;gap:9px;margin:16px 0 2px}
 .specs span{font-size:.76rem;font-weight:700;color:var(--brass-2);border:1px solid rgba(227,179,85,.4);
   background:rgba(227,179,85,.08);border-radius:999px;padding:5px 13px}
@@ -181,6 +224,7 @@ h1{margin:0;font-size:clamp(2.7rem,7.4vw,4.6rem);font-weight:800;line-height:1.0
 
 /* end CTA */
 .endcta{margin:92px 0 0;padding:58px 28px;border:1px solid var(--line);border-radius:26px;text-align:center;
+  position:relative;overflow:hidden;
   background:
     radial-gradient(500px 240px at 50% -20%, rgba(227,179,85,.12), transparent 70%),
     linear-gradient(180deg,var(--bg2),transparent)}
@@ -188,6 +232,7 @@ h1{margin:0;font-size:clamp(2.7rem,7.4vw,4.6rem);font-weight:800;line-height:1.0
 .endcta p{color:var(--muted);margin:12px auto 24px;max-width:52ch}
 footer{margin-top:40px;color:var(--muted);font-size:.84rem;border-top:1px solid var(--line);padding-top:18px;
   display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--brass-2);text-decoration:none;border-bottom:1px solid rgba(227,179,85,.4)}
 
 /* figures inside featured text column not used; lightbox */
 .lightbox{position:fixed;inset:0;background:rgba(6,9,14,.9);display:none;align-items:center;justify-content:center;
@@ -202,8 +247,12 @@ footer{margin-top:40px;color:var(--muted);font-size:.84rem;border-top:1px solid 
 @media (prefers-reduced-motion: reduce){
   .reveal{opacity:1;transform:none;transition:none}
   .marq .track{animation:none}
-  .pfloat,.aura,.ring{animation:none}
-  .btn,.pcard,.feat .media,.feat .media img{transition:none}
+  .pfloat,.aura,.ring,.cutout,.spot::before{animation:none}
+  h1{animation:sheen 0s paused}
+  .hero .eyebrow,.hero .duo,.hero .intro,.hero .cta-row,.hero .stats{animation:none}
+  .sec::after{transform:scaleX(1);transition:none}
+  .dust,.curdot,.curring{display:none}
+  .btn,.pcard,.feat .media,.feat .media img,.btn::after{transition:none}
 }
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;gap:30px}
@@ -277,7 +326,7 @@ footer{margin-top:40px;color:var(--muted);font-size:.84rem;border-top:1px solid 
       <p class="outcome">✓ In daily use by the sales team — and you can try it yourself.</p>
       <div class="linkrow">
         <a href="https://script.google.com/macros/s/AKfycbzHNUi909nxPif1Gpfpl4By9EvtFGVqjY3y3FejZz4gV_1smsLaYyPyK8vL0eNP--ss/exec" rel="noopener">Open the live app</a>
-        <span class="note">Sign-in: <b>demo</b> · <b>demo1234</b> — view-only, sample data.</span>
+        <span class="note">Same demo sign-in as above — view-only, sample data.</span>
       </div>
       <div class="tools"><span>Claude Code</span><span>Google Apps Script</span><span>clasp</span><span>JavaScript</span><span>HTML/CSS</span></div>
     </div>
@@ -402,7 +451,7 @@ footer{margin-top:40px;color:var(--muted);font-size:.84rem;border-top:1px solid 
     </div>
   </div>
 
-  <footer><span>Built and published with Claude Code.</span><span>Contact details are in my CV and LinkedIn profile.</span></footer>
+  <footer><span>© 2026 Ahmed Mahmoud · Built and published with Claude Code.</span><span><a href="https://github.com/ahmed-abdelhalim-dev" rel="noopener">GitHub</a> · Contact details are in my CV.</span></footer>
 </div>
 
 <!-- ======================= ARABIC ======================= -->
@@ -456,7 +505,7 @@ footer{margin-top:40px;color:var(--muted);font-size:.84rem;border-top:1px solid 
       <p class="outcome">✓ مستخدم يوميًا من فريق المبيعات — وتقدر تجرّبه بنفسك.</p>
       <div class="linkrow">
         <a href="https://script.google.com/macros/s/AKfycbzHNUi909nxPif1Gpfpl4By9EvtFGVqjY3y3FejZz4gV_1smsLaYyPyK8vL0eNP--ss/exec" rel="noopener">فتح التطبيق اللايف</a>
-        <span class="note">الدخول: <b>demo</b> · <b>demo1234</b> — مشاهدة فقط ببيانات وهمية.</span>
+        <span class="note">بنفس بيانات الديمو اللي فوق — مشاهدة فقط ببيانات وهمية.</span>
       </div>
       <div class="tools"><span>Claude Code</span><span>Google Apps Script</span><span>clasp</span><span>JavaScript</span><span>HTML/CSS</span></div>
     </div>
@@ -581,7 +630,7 @@ footer{margin-top:40px;color:var(--muted);font-size:.84rem;border-top:1px solid 
     </div>
   </div>
 
-  <footer><span>هذه الصفحة بُنيت ونُشرت بـ Claude Code.</span><span>بيانات التواصل في السيرة الذاتية وملف LinkedIn.</span></footer>
+  <footer><span>© 2026 أحمد محمود · الصفحة بُنيت ونُشرت بـ Claude Code.</span><span><a href="https://github.com/ahmed-abdelhalim-dev" rel="noopener">GitHub</a> · بيانات التواصل في السيرة الذاتية.</span></footer>
 </div>
 
 </div>
@@ -642,6 +691,55 @@ footer{margin-top:40px;color:var(--muted);font-size:.84rem;border-top:1px solid 
     });
   }
 
+  /* custom cursor (dot + lerped ring) */
+  if(!reduced&&finePointer){
+    var cd=document.createElement('div');cd.className='curdot';
+    var cr=document.createElement('div');cr.className='curring';
+    document.body.appendChild(cr);document.body.appendChild(cd);
+    var mx=innerWidth/2,my=innerHeight/2,rxp=mx,ryp=my;
+    document.addEventListener('mousemove',function(e){
+      mx=e.clientX;my=e.clientY;
+      cd.style.left=mx+'px';cd.style.top=my+'px';
+    },{passive:true});
+    (function ringLoop(){
+      rxp+=(mx-rxp)*0.16;ryp+=(my-ryp)*0.16;
+      cr.style.left=rxp+'px';cr.style.top=ryp+'px';
+      requestAnimationFrame(ringLoop);
+    })();
+    document.addEventListener('mouseover',function(e){
+      if(e.target.closest&&e.target.closest('a,button,.pcard,.media,.phone')){cr.classList.add('on');}
+      else{cr.classList.remove('on');}
+    },{passive:true});
+  }
+
+  /* brass dust particles */
+  if(!reduced){
+    document.querySelectorAll('.stage,.endcta').forEach(function(h){
+      for(var i=0;i<10;i++){
+        var d=document.createElement('i');d.className='dust';
+        d.style.left=(8+Math.random()*84)+'%';
+        d.style.bottom=(4+Math.random()*30)+'%';
+        d.style.animationDuration=(6+Math.random()*7)+'s';
+        d.style.animationDelay=(Math.random()*6)+'s';
+        h.appendChild(d);
+      }
+    });
+  }
+
+  /* hero depth parallax on scroll */
+  if(!reduced){
+    var stages=document.querySelectorAll('.stage');
+    document.addEventListener('scroll',function(){
+      var y=window.scrollY||0;if(y>900)return;
+      stages.forEach(function(st){
+        var a=st.querySelector('.aura'),r=st.querySelector('.ring'),c=st.querySelector('.cutout');
+        if(c)c.style.translate='0 '+(y*-0.04)+'px';
+        if(a)a.style.translate='0 '+(y*0.06)+'px';
+        if(r)r.style.translate='0 '+(y*0.06)+'px';
+      });
+    },{passive:true});
+  }
+
   /* 3D tilt on featured media */
   if(!reduced&&finePointer){
     document.querySelectorAll('.feat .media').forEach(function(m){
@@ -693,9 +791,10 @@ footer{margin-top:40px;color:var(--muted);font-size:.84rem;border-top:1px solid 
         }
       });
     },{threshold:.07});
-    document.querySelectorAll('.feat,.spot,.pcard,.stats,.step,.endcta,.hero').forEach(function(el){
+    document.querySelectorAll('.feat,.spot,.pcard,.step,.endcta').forEach(function(el){
       el.classList.add('reveal');io.observe(el);
     });
+    document.querySelectorAll('.sec,.stats').forEach(function(el){io.observe(el);});
   }
 
   /* lightbox */
