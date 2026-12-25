@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ahmed Mahmoud portfolio</title>
+<meta name="claude:search" content="Portfolio of Ahmed Mahmoud, a system administrator who builds production applications with Claude Code. It lists eight real projects, including a live sales tracking web app, a PC-to-DVR screen documentation suite, a cashier program, an AI invoice ledger, an automated video editing pipeline and a network content-control suite. Each project shows the problem, what was built and the tools used. The page has an English and Arabic language switch and light and dark themes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout idea: one centered column of project dossiers, navy accent from the Wills identity */
+  --bg:#f4f6f9;
+  --surface:#ffffff;
+  --text:#17233b;
+  --muted:#5a6880;
+  --accent:#1f3a63;
+  --accent-soft:#e7edf6;
+  --line:#d9dfe9;
+  --ok:#1d7a4f;
+  --ok-soft:#e2f2e9;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#10161f;
+    --surface:#18202c;
+    --text:#e8edf5;
+    --muted:#9aa7bb;
+    --accent:#8fb4e8;
+    --accent-soft:#223149;
+    --line:#2b3648;
+    --ok:#5fc08f;
+    --ok-soft:#1d3329;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#10161f;
+  --surface:#18202c;
+  --text:#e8edf5;
+  --muted:#9aa7bb;
+  --accent:#8fb4e8;
+  --accent-soft:#223149;
+  --line:#2b3648;
+  --ok:#5fc08f;
+  --ok-soft:#1d3329;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:"IBM Plex Sans","IBM Plex Sans Arabic",system-ui,-apple-system,"Segoe UI",sans-serif;
+  line-height:1.6;
+  font-size:16px;
+}
+html[lang="ar"] body{font-family:"IBM Plex Sans Arabic","IBM Plex Sans",system-ui,sans-serif}
+.wrap{max-width:880px;margin:0 auto;padding:28px 20px 64px}
+header.site{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:8px}
+.id h1{margin:0;font-size:1.9rem;font-weight:700;letter-spacing:-.01em;text-wrap:balance}
+.role{margin:6px 0 0;color:var(--accent);font-weight:600;font-size:1.02rem}
+.langbtn{
+  border:1px solid var(--line);background:var(--surface);color:var(--text);
+  padding:8px 14px;border-radius:8px;font:inherit;font-weight:600;cursor:pointer;
+}
+.langbtn:hover{border-color:var(--accent)}
+.langbtn:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.intro{color:var(--muted);max-width:64ch;margin:14px 0 0}
+.section-h{
+  margin:40px 0 14px;font-size:.85rem;font-weight:700;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--muted);
+  display:flex;align-items:center;gap:10px;
+}
+html[lang="ar"] .section-h{letter-spacing:0}
+.section-h::after{content:"";flex:1;height:1px;background:var(--line)}
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;
+  padding:20px 22px;margin:0 0 16px;
+}
+.card h3{margin:0;font-size:1.15rem;font-weight:700}
+.card .top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.status{
+  font-size:.74rem;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap;
+  background:var(--accent-soft);color:var(--accent);
+}
+.status.live{background:var(--ok-soft);color:var(--ok)}
+.problem{color:var(--muted);margin:10px 0 8px;font-size:.95rem}
+.card ul{margin:8px 0 0;padding-inline-start:20px}
+.card li{margin:4px 0}
+.tools{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tools span{
+  font-size:.76rem;font-weight:600;color:var(--muted);
+  border:1px solid var(--line);border-radius:6px;padding:2px 8px;
+}
+.linkrow{margin-top:14px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.linkrow a{color:var(--accent);font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--accent)}
+.linkrow .note{color:var(--muted);font-size:.86rem}
+.how li{margin:7px 0}
+footer{margin-top:44px;color:var(--muted);font-size:.86rem;border-top:1px solid var(--line);padding-top:16px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div style="display:flex;justify-content:flex-end"><button class="langbtn" id="langbtn" type="button">عربي</button></div>
+
+<!-- ======================= ENGLISH ======================= -->
+<div id="content-en">
+  <header class="site">
+    <div class="id">
+      <h1>Ahmed Mahmoud</h1>
+      <p class="role">System Administrator &amp; AI-Powered Application Developer (Claude Code)</p>
+    </div>
+  </header>
+  <p class="intro">System administrator with 15 years across IT support, networks and infrastructure (MCSA, CCNA). Since 2025 I deliver software for real businesses through Wills IT Smart Solutions, using Claude Code as my development environment: web apps, Windows products, offline tools, video automation and network utilities — planned in phases, tested locally, then shipped to real users.</p>
+
+  <h2 class="section-h">Projects built with Claude Code</h2>
+
+  <div class="card">
+    <div class="top"><h3>Sales Operations Tracker</h3><span class="status live">Live in production</span></div>
+    <p class="problem">A sales team needed one place for clients, quotations and commissions, where every employee sees only their own work.</p>
+    <ul>
+      <li>Full web app on Google Apps Script: client records with per-field edit history, daily reports, team chat, automatic backups, light/dark mode, Arabic RTL interface.</li>
+      <li>Quotation module with a catalog of 100+ items across 15 sections, management-only pricing with a price-history guide, and branded Excel/PDF export.</li>
+      <li>Commission engine: monthly targets by hire date, tiered rates with management approval and photo proof of collections, and a monthly statement screen.</li>
+      <li>Deployed live on Google with the clasp CLI and versioned deployments; rolled out to the team with a QR code. Diagnosed and solved a Google account-trust block by migrating the deployment between accounts.</li>
+    </ul>
+    <div class="linkrow">
+      <a href="https://script.google.com/macros/s/AKfycbzHNUi909nxPif1Gpfpl4By9EvtFGVqjY3y3FejZz4gV_1smsLaYyPyK8vL0eNP--ss/exec" rel="noopener">Open the live app</a>
+      <span class="note">Demo sign-in: user <b>demo</b> · password <b>demo1234</b> — view-only, sample data.</span>
+    </div>
+    <div class="tools"><span>Claude Code</span><span>Google Apps Script</span><span>clasp</span><span>JavaScript</span><span>HTML/CSS</span></div>
+  </div>
+
+  <div class="card">
+    <div class="top"><h3>WATHIQ — PC-to-DVR Documentation Suite</h3><span class="status live">v1.0.1 · At a client site</span></div>
+    <p class="problem">Businesses with CCTV wanted employees' PC screens documented on the same DVR/NVR they already monitor — with no extra hardware at the desk.</p>
+    <ul>
+      <li>Three Windows apps (WPF, .NET 8, self-contained): WATHIQ turns any PC screen into an ONVIF-compatible IP camera broadcast over RTSP, so any DVR/NVR discovers it and records it like a normal camera.</li>
+      <li>WillsDisplayScreen: a software NVR — camera discovery, continuous recording and preview, so footage can be pulled up without standing at the DVR itself.</li>
+      <li>Commercial licensing across 3 generations, now ECDSA P-256 machine-locked activation keys, with the vendor key-generator kept strictly separate for security.</li>
+      <li>Production hardening: long-run streaming stability, an H.264 black-screen fix on DVRs, a Windows-service guardian against task-kill; GitHub repos with CI builds and tagged releases; running with a real client on Dahua DVRs.</li>
+    </ul>
+    <div class="tools"><span>Claude Code</span><span>C# / WPF (.NET 8)</span><span>RTSP / ONVIF</span><span>MediaMTX</span><span>FFmpeg</span><span>GitHub Actions</span><span>ECDSA licensing</span></div>
+  </div>
+
+  <div class="card">
+    <div class="top"><h3>Wills POS — Cashier &amp; Invoicing</h3><span class="status">In development</span></div>
+    <p class="problem">Local shops need an Arabic-first cashier that works offline, prints branded invoices and stays simple for non-technical staff.</p>
+    <ul>
+      <li>Electron + TypeScript desktop app with a SQLite database: sales flow, branded invoice PDFs, an expenses module and item import from Excel templates.</li>
+      <li>Playwright end-to-end test suite with a written QA plan and detailed QA reports.</li>
+      <li>Backed by a full written specification and a pre-launch strategy review for the wider POS &amp; ERP platform.</li>
+    </ul>
+    <div class="tools"><span>Claude Code</span><span>Electron</span><span>TypeScript</span><span>SQLite</span><span>Playwright</span></div>
+  </div>
+
+  <div class="card">
+    <div class="top"><h3>AI Invoice Ledger</h3><span class="status">Delivered to client</span></div>
+    <p class="problem">A retail client had months of handwritten invoices on paper and in photos, and needed customer ledgers and debt totals without manual data entry.</p>
+    <ul>
+      <li>One offline HTML file that is a complete app: invoice capture from photos, customer ledgers, debit/credit rules and Excel export.</li>
+      <li>AI reading of handwritten Arabic invoices: Gemini free tier by default with an automatic model fallback chain, Claude as a paid option.</li>
+      <li>Runs with no server and no installation; data stays on the client's machine in IndexedDB.</li>
+    </ul>
+    <div class="tools"><span>Claude Code</span><span>Preact</span><span>IndexedDB</span><span>ExcelJS</span><span>esbuild</span><span>Gemini API</span><span>Claude API</span></div>
+  </div>
+
+  <div class="card">
+    <div class="top"><h3>Automated Reels Studio</h3><span class="status live">In daily use</span></div>
+    <p class="problem">Marketing reels took hours of manual editing and the results were hard to reproduce from video to video.</p>
+    <ul>
+      <li>A Remotion (React) pipeline that turns raw phone footage into branded 9:16 reels.</li>
+      <li>Automatic Arabic transcription with whisper.cpp; smart cuts that land inside natural pauses with micro audio fades.</li>
+      <li>Animated captions positioned under the speaker's chin per shoot, studio-voice audio chain, color grading presets, and local AI background removal (RVM ONNX).</li>
+      <li>Everything editable from Remotion Studio by a non-programmer, with a one-click start script.</li>
+    </ul>
+    <div class="tools"><span>Claude Code</span><span>Remotion</span><span>React</span><span>Node.js</span><span>FFmpeg</span><span>whisper.cpp</span><span>ONNX</span></div>
+  </div>
+
+  <div class="card">
+    <div class="top"><h3>Network Content-Control Suite</h3><span class="status">Deployed at 2 client sites</span></div>
+    <p class="problem">Business owners wanted social platforms blocked on their networks for every device, with WhatsApp kept fully working and no paid service.</p>
+    <ul>
+      <li>Router-level blocking on Huawei and multi-WAN Tenda W30E networks: DNS forwarding rules, SNI URL filtering, QUIC (UDP 443) blocking and static-route blackholes.</li>
+      <li>Every rule verified with real evidence: packet captures (pktmon), TLS/SNI probes and fresh-browser tests, not guesswork.</li>
+      <li>Shipped as reusable products: a Windows utility ("Wills DNS", C#/.NET) for staff PCs, an interactive bilingual HTML implementation guide with 22 annotated screenshots, and a one-click technician bookmarklet that applies a JSON template to the router.</li>
+    </ul>
+    <div class="tools"><span>Claude Code</span><span>Networking</span><span>DNS / TLS / QUIC</span><span>C# / .NET</span><span>PowerShell</span><span>pktmon</span></div>
+  </div>
+
+  <div class="card">
+    <div class="top"><h3>Video Repair &amp; Recovery Tools</h3><span class="status">Internal tools</span></div>
+    <p class="problem">An important screen recording was cut off by a restart and would not open, and raw footage regularly needs trimming and preparing for editing.</p>
+    <ul>
+      <li>MP4 forensics with ffprobe/ffmpeg — reading the moov/mdat structure of damaged files and rebuilding them with reference-clip recovery tools.</li>
+      <li>Small utilities for cutting and preparing screen recordings.</li>
+    </ul>
+    <div class="tools"><span>Claude Code</span><span>FFmpeg</span><span>MP4 internals</span><span>PowerShell</span></div>
+  </div>
+
+  <div class="card">
+    <div class="top"><h3>Self-Saving Credentials Vault</h3><span class="status">Private delivery</span></div>
+    <p class="problem">A client's network credentials lived in paper notes and chat messages; they needed one safe offline reference that a non-technical person can edit.</p>
+    <ul>
+      <li>A single offline HTML page that saves itself back to its own file (File System Access API), with drafts and revision control in the browser.</li>
+      <li>Network map, masked secrets, search, edit mode and an Arabic/English switch. Built for internal use; no data is shown here.</li>
+    </ul>
+    <div class="tools"><span>Claude Code</span><span>JavaScript</span><span>File System Access API</span><span>IndexedDB</span></div>
+  </div>
+
+  <p class="intro" style="margin-top:4px">Plus smaller utilities built along the way: a Wi-Fi file-transfer tool for moving footage between devices, one-click launcher scripts, interactive bilingual HTML guides, and automated generation of branded PDF documents.</p>
+
+  <h2 class="section-h">How I work with Claude Code</h2>
+  <div class="card">
+    <ul class="how">
+      <li><strong>Plan first, deliver in phases.</strong> Big requests are studied, split by priority and dependency, and each phase is reviewed before the next starts.</li>
+      <li><strong>Local test harness before production.</strong> Apps run against mock backends on localhost and get a full browser test pass before anything is deployed.</li>
+      <li><strong>Verification with evidence.</strong> Console and network inspection, browser automation, packet captures and manual number-matching — a feature is done when it is proven, not when it compiles.</li>
+      <li><strong>Multi-session orchestration.</strong> Separate Claude Code sessions per project with shared memory, hand-offs and cross-session messaging.</li>
+      <li><strong>Automation around the code.</strong> MCP connectors, browser control, PowerShell, build scripts and CLI deployments (clasp, esbuild, headless Chrome).</li>
+      <li><strong>Bilingual delivery.</strong> Tools ship with a full Arabic/English interface switch — one language at a time, never mixed.</li>
+    </ul>
+  </div>
+
+  <footer>Built and published with Claude Code. Contact details are in my CV and LinkedIn profile.</footer>
+</div>
+
+<!-- ======================= ARABIC ======================= -->
+<div id="content-ar" hidden>
+  <header class="site">
+    <div class="id">
+      <h1>أحمد محمود</h1>
+      <p class="role">System Administrator ومطوّر تطبيقات بالذكاء الاصطناعي (Claude Code)</p>
+    </div>
+  </header>
+  <p class="intro">مسؤول أنظمة بخبرة 15 سنة في الدعم الفني والشبكات والبنية التحتية (MCSA وCCNA). منذ 2025 أقدّم حلول برمجية لشركات حقيقية من خلال Wills IT Smart Solutions، باستخدام Claude Code كبيئة تطوير: تطبيقات ويب، منتجات Windows، أدوات أوفلاين، أتمتة فيديو، وأدوات شبكات — تخطيط على مراحل، واختبار محلي، ثم تسليم لمستخدمين حقيقيين.</p>
+
+  <h2 class="section-h">مشاريع منفذة بـ Claude Code</h2>
+
+  <div class="card">
+    <div class="top"><h3>برنامج متابعة المبيعات</h3><span class="status live">يعمل الآن (لايف)</span></div>
+    <p class="problem">فريق مبيعات كان يحتاج مكانًا واحدًا للعملاء وعروض الأسعار والعمولات، بحيث يرى كل موظف شغله فقط.</p>
+    <ul>
+      <li>تطبيق ويب كامل على Google Apps Script: سجلات عملاء مع تاريخ تعديل لكل خانة، تقارير يومية، شات فريق، نسخ احتياطية تلقائية، وضع فاتح/غامق، وواجهة عربية RTL.</li>
+      <li>موديول عروض أسعار بكتالوج +100 صنف في 15 قسم، تسعير للإدارة فقط مع دليل أسعار استرشادي، وتصدير Excel/PDF بهوية الشركة.</li>
+      <li>محرك عمولات: تارجت شهري حسب تاريخ التعيين، شرائح نسب مع اعتماد الإدارة وصورة إثبات للتحصيل، وشاشة كشف شهري.</li>
+      <li>منشور لايف على جوجل عبر clasp CLI بإصدارات نشر موثقة، وتم توزيعه على الفريق بـ QR code، مع تشخيص وحل مشكلة حجب من جوجل بنقل النشر بين حسابين.</li>
+    </ul>
+    <div class="linkrow">
+      <a href="https://script.google.com/macros/s/AKfycbzHNUi909nxPif1Gpfpl4By9EvtFGVqjY3y3FejZz4gV_1smsLaYyPyK8vL0eNP--ss/exec" rel="noopener">فتح التطبيق اللايف</a>
+      <span class="note">دخول تجريبي: اسم المستخدم <b>demo</b> · كلمة المرور <b>demo1234</b> — مشاهدة فقط ببيانات وهمية.</span>
+    </div>
+    <div class="tools"><span>Claude Code</span><span>Google Apps Script</span><span>clasp</span><span>JavaScript</span><span>HTML/CSS</span></div>
+  </div>
+
+  <div class="card">
+    <div class="top"><h3>وثّق — توثيق شاشات الموظفين على الـ DVR</h3><span class="status live">v1.0.1 · شغال عند عميل</span></div>
+    <p class="problem">أصحاب أعمال عندهم كاميرات مراقبة، وعايزين شاشات أجهزة الموظفين تتسجل على نفس الـ DVR/NVR اللي بيتابعوه — من غير أي أجهزة إضافية.</p>
+    <ul>
+      <li>3 برامج Windows (WPF على .NET 8): «وثّق» يحوّل شاشة أي جهاز إلى كاميرا IP متوافقة مع ONVIF تبث عبر RTSP، فأي DVR/NVR يكتشفها ويسجلها كأنها كاميرا عادية.</li>
+      <li>WillsDisplayScreen: بديل برمجي لجهاز الـ NVR — اكتشاف كاميرات وتسجيل مستمر ومعاينة، فالتسجيلات تطلع من غير الوقوف قدام الـ DVR نفسه.</li>
+      <li>نظام ترخيص تجاري على 3 أجيال، حاليًا مفاتيح تفعيل ECDSA P-256 مقفولة على الجهاز، مع فصل أمني كامل لأداة توليد المفاتيح.</li>
+      <li>تقوية إنتاجية: حل توقف البث في التشغيل الطويل، حل الشاشة السوداء على الـ DVR، وحارس Windows Service ضد إغلاق البرنامج؛ مستودعات GitHub بـ CI وإصدارات رسمية؛ شغال عند عميل حقيقي على أجهزة Dahua.</li>
+    </ul>
+    <div class="tools"><span>Claude Code</span><span>C# / WPF (.NET 8)</span><span>RTSP / ONVIF</span><span>MediaMTX</span><span>FFmpeg</span><span>GitHub Actions</span><span>ECDSA licensing</span></div>
+  </div>
+
+  <div class="card">
+    <div class="top"><h3>Wills POS — برنامج الكاشير والفواتير</h3><span class="status">قيد التطوير</span></div>
+    <p class="problem">المحلات المحلية محتاجة كاشير عربي يشتغل أوفلاين ويطبع فواتير بهوية المحل ويفضل بسيط للموظف غير التقني.</p>
+    <ul>
+      <li>تطبيق Electron + TypeScript بقاعدة بيانات SQLite: دورة بيع كاملة، فواتير PDF بالهوية، موديول مصروفات، واستيراد أصناف من قوالب Excel.</li>
+      <li>اختبارات Playwright آلية من البداية للنهاية مع خطة QA مكتوبة وتقارير تفصيلية.</li>
+      <li>وراه وثيقة مواصفات كاملة ومراجعة استراتيجية قبل الإطلاق لمنصة POS &amp; ERP الأكبر.</li>
+    </ul>
+    <div class="tools"><span>Claude Code</span><span>Electron</span><span>TypeScript</span><span>SQLite</span><span>Playwright</span></div>
+  </div>
+
+  <div class="card">
+    <div class="top"><h3>دفتر حسابات بقراءة AI</h3><span class="status">مُسلَّم لعميل</span></div>
+    <p class="problem">عميل تجزئة لديه شهور من الفواتير المكتوبة بخط اليد ورقيًا وفي صور، ويحتاج كشوف حساب للعملاء وإجمالي مديونيات بدون إدخال يدوي.</p>
+    <ul>
+      <li>ملف HTML واحد أوفلاين هو تطبيق كامل: إدخال الفواتير من الصور، كشوف حساب، قواعد مدين/دائن، وتصدير Excel.</li>
+      <li>قراءة AI للفواتير المكتوبة بخط اليد بالعربية: Gemini بالخطة المجانية افتراضيًا مع سلسلة بدائل تلقائية بين الموديلات، وClaude كخيار مدفوع.</li>
+      <li>يعمل بدون سيرفر وبدون تثبيت؛ البيانات تبقى على جهاز العميل في IndexedDB.</li>
+    </ul>
+    <div class="tools"><span>Claude Code</span><span>Preact</span><span>IndexedDB</span><span>ExcelJS</span><span>esbuild</span><span>Gemini API</span><span>Claude API</span></div>
+  </div>
+
+  <div class="card">
+    <div class="top"><h3>استوديو ريلز أوتوماتيكي</h3><span class="status live">قيد الاستخدام اليومي</span></div>
+    <p class="problem">مونتاج الريلز التسويقية كان يأخذ ساعات يدويًا، والنتيجة يصعب تكرارها من فيديو لآخر.</p>
+    <ul>
+      <li>منظومة Remotion (React) تحوّل تصوير الموبايل الخام إلى ريلز 9:16 بهوية الشركة.</li>
+      <li>تفريغ صوتي عربي تلقائي بـ whisper.cpp، وقصّات ذكية تقع داخل الوقفات الطبيعية مع تدرجات صوتية دقيقة.</li>
+      <li>كابشنز متحركة تحت ذقن المتحدث حسب كل تصوير، معالجة صوت استوديو، فلاتر تدريج ألوان، وقص خلفية بالـ AI محليًا (RVM ONNX).</li>
+      <li>كل شيء قابل للتعديل من Remotion Studio لغير المبرمجين، مع ملف تشغيل بضغطة واحدة.</li>
+    </ul>
+    <div class="tools"><span>Claude Code</span><span>Remotion</span><span>React</span><span>Node.js</span><span>FFmpeg</span><span>whisper.cpp</span><span>ONNX</span></div>
+  </div>
+
+  <div class="card">
+    <div class="top"><h3>منظومة تحكم في محتوى الشبكات</h3><span class="status">منفذة في موقعين لعملاء</span></div>
+    <p class="problem">أصحاب أعمال أرادوا حجب منصات التواصل على شبكاتهم لكل الأجهزة، مع بقاء WhatsApp يعمل بالكامل وبدون أي خدمة مدفوعة.</p>
+    <ul>
+      <li>حجب على مستوى الراوتر في شبكات Huawei وTenda W30E متعددة الخطوط: قواعد DNS Forwarding، فلترة URL بقراءة SNI، حجب QUIC (UDP 443)، وStatic Routes كثقوب سوداء.</li>
+      <li>كل قاعدة تم التحقق منها بدليل حقيقي: التقاط حزم (pktmon)، فحوص TLS/SNI، واختبارات متصفح نظيف — لا تخمين.</li>
+      <li>خرجت كمنتجات قابلة لإعادة الاستخدام: أداة ويندوز «Wills DNS» (C#/.NET) لأجهزة الموظفين، دليل تنفيذ HTML تفاعلي ثنائي اللغة بـ 22 صورة شرح، وأداة Bookmarklet للفني تطبّق قالب JSON على الراوتر بضغطة.</li>
+    </ul>
+    <div class="tools"><span>Claude Code</span><span>Networking</span><span>DNS / TLS / QUIC</span><span>C# / .NET</span><span>PowerShell</span><span>pktmon</span></div>
+  </div>
+
+  <div class="card">
+    <div class="top"><h3>أدوات إصلاح واسترجاع الفيديو</h3><span class="status">أدوات داخلية</span></div>
+    <p class="problem">تسجيل شاشة مهم اتقطع بسبب إعادة تشغيل ورفض يفتح، والمواد الخام محتاجة قص وتجهيز بشكل متكرر قبل المونتاج.</p>
+    <ul>
+      <li>تحليل عميق لملفات MP4 بـ ffprobe/ffmpeg — قراءة بنية moov/mdat للملفات التالفة وإعادة بنائها بأدوات استرجاع تعتمد على مقطع مرجعي.</li>
+      <li>أدوات صغيرة لقص وتجهيز تسجيلات الشاشة.</li>
+    </ul>
+    <div class="tools"><span>Claude Code</span><span>FFmpeg</span><span>MP4 internals</span><span>PowerShell</span></div>
+  </div>
+
+  <div class="card">
+    <div class="top"><h3>خزنة بيانات شبكات ذاتية الحفظ</h3><span class="status">تسليم خاص</span></div>
+    <p class="problem">بيانات شبكة عميل كانت مبعثرة بين ورق ورسائل شات؛ احتاجوا مرجعًا واحدًا أوفلاين يستطيع شخص غير تقني تعديله.</p>
+    <ul>
+      <li>صفحة HTML واحدة أوفلاين تحفظ نفسها في ملفها (File System Access API)، مع مسودات وتحكم في النسخ داخل المتصفح.</li>
+      <li>خريطة شبكة، إخفاء للأسرار، بحث، وضع تعديل، ومبدّل عربي/إنجليزي. بُنيت للاستخدام الداخلي؛ لا تُعرض أي بيانات هنا.</li>
+    </ul>
+    <div class="tools"><span>Claude Code</span><span>JavaScript</span><span>File System Access API</span><span>IndexedDB</span></div>
+  </div>
+
+  <p class="intro" style="margin-top:4px">بالإضافة لأدوات أصغر اتبنت على الطريق: أداة نقل ملفات بالواي فاي بين الأجهزة، سكريبتات تشغيل بضغطة واحدة، أدلة HTML تفاعلية ثنائية اللغة، وتوليد آلي لمستندات PDF بهوية الشركة.</p>
+
+  <h2 class="section-h">طريقة شغلي مع Claude Code</h2>
+  <div class="card">
+    <ul class="how">
+      <li><strong>الخطة أولًا والتسليم على مراحل.</strong> الطلبات الكبيرة تُدرس وتتقسم حسب الأولوية والاعتمادية، وكل مرحلة تُراجع قبل التي بعدها.</li>
+      <li><strong>بيئة اختبار محلية قبل الإنتاج.</strong> التطبيقات تعمل على mock backend على localhost وتمر بجولة اختبار كاملة في المتصفح قبل أي نشر.</li>
+      <li><strong>تحقق بالأدلة.</strong> فحص Console والشبكة، أتمتة متصفح، التقاط حزم، ومطابقة أرقام يدوية — الميزة تُعتبر منتهية عندما تثبت، لا عندما تعمل نظريًا.</li>
+      <li><strong>إدارة جلسات متوازية.</strong> جلسة Claude Code منفصلة لكل مشروع مع ذاكرة مشتركة وتسليمات ورسائل بين الجلسات.</li>
+      <li><strong>أتمتة حول الكود.</strong> موصلات MCP، تحكم في المتصفح، PowerShell، سكريبتات بناء، ونشر من الطرفية (clasp، esbuild، Chrome headless).</li>
+      <li><strong>تسليم ثنائي اللغة.</strong> الأدوات تخرج بمبدّل واجهة عربي/إنجليزي كامل — لغة واحدة في كل مرة، بلا خلط.</li>
+    </ul>
+  </div>
+
+  <footer>هذه الصفحة بُنيت ونُشرت بـ Claude Code. بيانات التواصل في السيرة الذاتية وملف LinkedIn.</footer>
+</div>
+
+</div>
+<script>
+(function(){
+  var btn=document.getElementById('langbtn');
+  var en=document.getElementById('content-en');
+  var ar=document.getElementById('content-ar');
+  function apply(lang){
+    var isAr=lang==='ar';
+    en.hidden=isAr; ar.hidden=!isAr;
+    document.documentElement.lang=isAr?'ar':'en';
+    document.documentElement.dir=isAr?'rtl':'ltr';
+    btn.textContent=isAr?'English':'عربي';
+    try{localStorage.setItem('portfolio-lang',lang);}catch(e){}
+  }
+  btn.addEventListener('click',function(){
+    apply(document.documentElement.lang==='ar'?'en':'ar');
+  });
+  var saved=null;
+  try{saved=localStorage.getItem('portfolio-lang');}catch(e){}
+  if(saved==='ar')apply('ar');
+})();
+</script>
+</body>
+</html>
