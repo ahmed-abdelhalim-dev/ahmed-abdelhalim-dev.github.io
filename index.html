@@ -70,7 +70,8 @@ a{color:var(--blue)}
 .hero{display:grid;grid-template-columns:1.12fr .88fr;gap:44px;align-items:center;padding:34px 0 8px}
 .eyebrow{font-size:.74rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--brass);margin:0 0 14px}
 html[lang="ar"] .eyebrow{letter-spacing:.06em}
-h1{margin:0;font-size:clamp(2.6rem,7vw,4.3rem);font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance}
+h1{margin:0;font-size:clamp(2.7rem,7.4vw,4.6rem);font-weight:800;line-height:1.05;letter-spacing:-.02em;text-wrap:balance;
+  background:linear-gradient(180deg,#ffffff,#c3cfe6);-webkit-background-clip:text;background-clip:text;color:transparent}
 .duo{margin:16px 0 0;font-size:clamp(1.02rem,2.3vw,1.4rem);font-weight:600;color:var(--text)}
 .duo .x{color:var(--muted);margin:0 10px;font-weight:400}
 .duo .b{background:linear-gradient(90deg,var(--brass),var(--brass-2));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -90,17 +91,23 @@ h1{margin:0;font-size:clamp(2.6rem,7vw,4.3rem);font-weight:800;line-height:1.05;
 .stat b{display:block;font-size:1.7rem;font-weight:800;color:var(--brass);line-height:1.2;font-variant-numeric:tabular-nums}
 .stat span{color:var(--muted);font-size:.78rem}
 
-/* portrait */
-.portrait{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);
-  box-shadow:0 34px 90px rgba(0,0,0,.5);transform:rotate(1.2deg)}
-.portrait img{width:100%;display:block;filter:saturate(.95)}
-.portrait::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(105deg, rgba(110,168,255,.10) 0 49.8%, rgba(227,179,85,.16) 50.2% 100%)}
-.ptag{position:absolute;bottom:12px;font-size:.66rem;font-weight:800;letter-spacing:.14em;
+/* stage portrait (alpha cutout over brass aura) */
+.stage{position:relative;display:flex;justify-content:center;align-items:flex-end;min-height:490px}
+.aura{position:absolute;bottom:4%;left:50%;width:min(400px,90%);aspect-ratio:1;border-radius:50%;
+  background:radial-gradient(circle at 50% 36%, rgba(227,179,85,.42), rgba(227,179,85,.08) 54%, transparent 72%);
+  transform:translateX(-50%);animation:breathe 7s ease-in-out infinite}
+@keyframes breathe{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.045)}}
+.ring{position:absolute;bottom:2%;left:50%;width:min(440px,97%);aspect-ratio:1;border-radius:50%;
+  border:1.5px dashed rgba(227,179,85,.33);transform:translateX(-50%);animation:spin 46s linear infinite}
+@keyframes spin{from{transform:translateX(-50%) rotate(0)}to{transform:translateX(-50%) rotate(360deg)}}
+.cutout{position:relative;z-index:1;width:min(430px,94%);display:block;
+  filter:drop-shadow(0 30px 60px rgba(0,0,0,.55));
+  -webkit-mask-image:linear-gradient(#000 84%,transparent 99%);mask-image:linear-gradient(#000 84%,transparent 99%)}
+.ptag{position:absolute;z-index:2;bottom:10%;font-size:.66rem;font-weight:800;letter-spacing:.14em;
   padding:5px 11px;border-radius:999px;backdrop-filter:blur(6px)}
-.ptag.l{left:12px;background:rgba(17,24,39,.72);color:var(--blue);border:1px solid rgba(110,168,255,.35)}
-.ptag.r{right:12px;background:rgba(32,25,10,.72);color:var(--brass-2);border:1px solid rgba(227,179,85,.4)}
-.pfloat{position:absolute;top:14px;inset-inline-end:14px;font-size:.7rem;font-weight:800;letter-spacing:.1em;
+.ptag.l{left:2%;background:rgba(17,24,39,.72);color:var(--blue);border:1px solid rgba(110,168,255,.35)}
+.ptag.r{right:2%;background:rgba(32,25,10,.72);color:var(--brass-2);border:1px solid rgba(227,179,85,.4)}
+.pfloat{position:absolute;z-index:2;top:4%;inset-inline-end:2%;font-size:.7rem;font-weight:800;letter-spacing:.1em;
   background:rgba(17,24,39,.78);border:1px solid var(--line);border-radius:999px;padding:6px 13px;color:var(--text);
   animation:floaty 6s ease-in-out infinite}
 @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
@@ -121,7 +128,7 @@ h1{margin:0;font-size:clamp(2.6rem,7vw,4.3rem);font-weight:800;line-height:1.05;
 /* featured rows */
 .feat{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;margin:0 0 64px}
 .feat .media{border-radius:18px;overflow:hidden;border:1px solid var(--line);background:var(--bg2);
-  box-shadow:0 26px 70px rgba(0,0,0,.45)}
+  box-shadow:0 26px 70px rgba(0,0,0,.45);transition:transform .25s ease}
 .feat .media img{width:100%;display:block;cursor:zoom-in;transition:transform .5s ease}
 .feat .media:hover img{transform:scale(1.025)}
 .feat .media figcaption{font-size:.78rem;color:var(--muted);padding:9px 14px;border-top:1px solid var(--line)}
@@ -195,12 +202,12 @@ footer{margin-top:40px;color:var(--muted);font-size:.84rem;border-top:1px solid 
 @media (prefers-reduced-motion: reduce){
   .reveal{opacity:1;transform:none;transition:none}
   .marq .track{animation:none}
-  .pfloat{animation:none}
-  .btn,.pcard,.feat .media img{transition:none}
+  .pfloat,.aura,.ring{animation:none}
+  .btn,.pcard,.feat .media,.feat .media img{transition:none}
 }
 @media (max-width:860px){
   .hero{grid-template-columns:1fr;gap:30px}
-  .portrait{max-width:420px;margin:0 auto;transform:none}
+  .stage{min-height:440px;margin-top:4px}
   .stats{grid-template-columns:repeat(2,1fr)}
   .feat{grid-template-columns:1fr;gap:18px;margin-bottom:52px}
   .feat.rev .media{order:0}
@@ -240,12 +247,14 @@ footer{margin-top:40px;color:var(--muted);font-size:.84rem;border-top:1px solid 
         <div class="stat"><b data-count="1">1</b><span>live web app — try it now</span></div>
       </div>
     </div>
-    <figure class="portrait" aria-label="Portrait of Ahmed Mahmoud">
-      <img src="me.jpg" alt="Ahmed Mahmoud">
+    <div class="stage">
+      <div class="aura" aria-hidden="true"></div>
+      <div class="ring" aria-hidden="true"></div>
+      <img class="cutout" src="me-cutout.webp" alt="Ahmed Mahmoud pointing at the camera">
       <span class="pfloat">CLAUDE CODE</span>
       <span class="ptag l">SYS ADMIN</span>
       <span class="ptag r">AI DEV</span>
-    </figure>
+    </div>
   </section>
 
   <div class="marq" aria-hidden="true"><div class="track"><span>Claude Code</span><span class="dot">◆</span><span>Google Apps Script</span><span class="dot">◆</span><span>C# / .NET</span><span class="dot">◆</span><span>Electron</span><span class="dot">◆</span><span>Remotion</span><span class="dot">◆</span><span>RTSP / ONVIF</span><span class="dot">◆</span><span>Networking</span><span class="dot">◆</span><span>FFmpeg</span><span class="dot">◆</span><span>Playwright</span><span class="dot">◆</span><span>PowerShell</span><span class="dot">◆</span><span>whisper.cpp</span><span class="dot">◆</span><span>SQLite</span><span class="dot">◆</span><span>Claude Code</span><span class="dot">◆</span><span>Google Apps Script</span><span class="dot">◆</span><span>C# / .NET</span><span class="dot">◆</span><span>Electron</span><span class="dot">◆</span><span>Remotion</span><span class="dot">◆</span><span>RTSP / ONVIF</span><span class="dot">◆</span><span>Networking</span><span class="dot">◆</span><span>FFmpeg</span><span class="dot">◆</span><span>Playwright</span><span class="dot">◆</span><span>PowerShell</span><span class="dot">◆</span><span>whisper.cpp</span><span class="dot">◆</span><span>SQLite</span><span class="dot">◆</span></div></div>
@@ -417,12 +426,14 @@ footer{margin-top:40px;color:var(--muted);font-size:.84rem;border-top:1px solid 
         <div class="stat"><b data-count="1">1</b><span>تطبيق ويب لايف — جرّبه الآن</span></div>
       </div>
     </div>
-    <figure class="portrait" aria-label="صورة أحمد محمود">
-      <img src="me.jpg" alt="أحمد محمود">
+    <div class="stage">
+      <div class="aura" aria-hidden="true"></div>
+      <div class="ring" aria-hidden="true"></div>
+      <img class="cutout" src="me-cutout.webp" alt="أحمد محمود يشير إلى الكاميرا">
       <span class="pfloat">CLAUDE CODE</span>
       <span class="ptag l">SYS ADMIN</span>
       <span class="ptag r">AI DEV</span>
-    </figure>
+    </div>
   </section>
 
   <div class="marq" aria-hidden="true"><div class="track"><span>Claude Code</span><span class="dot">◆</span><span>Google Apps Script</span><span class="dot">◆</span><span>C# / .NET</span><span class="dot">◆</span><span>Electron</span><span class="dot">◆</span><span>Remotion</span><span class="dot">◆</span><span>RTSP / ONVIF</span><span class="dot">◆</span><span>Networking</span><span class="dot">◆</span><span>FFmpeg</span><span class="dot">◆</span><span>Playwright</span><span class="dot">◆</span><span>PowerShell</span><span class="dot">◆</span><span>whisper.cpp</span><span class="dot">◆</span><span>SQLite</span><span class="dot">◆</span><span>Claude Code</span><span class="dot">◆</span><span>Google Apps Script</span><span class="dot">◆</span><span>C# / .NET</span><span class="dot">◆</span><span>Electron</span><span class="dot">◆</span><span>Remotion</span><span class="dot">◆</span><span>RTSP / ONVIF</span><span class="dot">◆</span><span>Networking</span><span class="dot">◆</span><span>FFmpeg</span><span class="dot">◆</span><span>Playwright</span><span class="dot">◆</span><span>PowerShell</span><span class="dot">◆</span><span>whisper.cpp</span><span class="dot">◆</span><span>SQLite</span><span class="dot">◆</span></div></div>
@@ -628,6 +639,19 @@ footer{margin-top:40px;color:var(--muted);font-size:.84rem;border-top:1px solid 
         b.style.transform='translate('+dx*0.18+'px,'+dy*0.22+'px)';
       });
       b.addEventListener('mouseleave',function(){b.style.transform='';});
+    });
+  }
+
+  /* 3D tilt on featured media */
+  if(!reduced&&finePointer){
+    document.querySelectorAll('.feat .media').forEach(function(m){
+      m.addEventListener('mousemove',function(e){
+        var r=m.getBoundingClientRect();
+        var rx=((e.clientY-r.top)/r.height-.5)*-6;
+        var ry=((e.clientX-r.left)/r.width-.5)*6;
+        m.style.transform='perspective(800px) rotateX('+rx+'deg) rotateY('+ry+'deg)';
+      });
+      m.addEventListener('mouseleave',function(){m.style.transform='';});
     });
   }
 
