@@ -94,6 +94,10 @@ html[lang="ar"] .section-h{letter-spacing:0}
   font-size:.76rem;font-weight:600;color:var(--muted);
   border:1px solid var(--line);border-radius:6px;padding:2px 8px;
 }
+.shot{margin:14px 0 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg)}
+.shot img{display:block;width:100%;height:auto}
+.shot.tall img{width:auto;max-height:400px;margin:0 auto}
+.shot figcaption{font-size:.8rem;color:var(--muted);padding:8px 12px;border-top:1px solid var(--line)}
 .linkrow{margin-top:14px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
 .linkrow a{color:var(--accent);font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--accent)}
 .linkrow .note{color:var(--muted);font-size:.86rem}
@@ -127,6 +131,8 @@ footer{margin-top:44px;color:var(--muted);font-size:.86rem;border-top:1px solid 
       <li>Commission engine: monthly targets by hire date, tiered rates with management approval and photo proof of collections, and a monthly statement screen.</li>
       <li>Deployed live on Google with the clasp CLI and versioned deployments; rolled out to the team with a QR code. Diagnosed and solved a Google account-trust block by migrating the deployment between accounts.</li>
     </ul>
+    <figure class="shot"><img src="shot-sales.png" alt="Sales tracker admin dashboard showing KPIs, alerts and pipeline — sample data" loading="lazy">
+      <figcaption>The admin dashboard — captured from the local test build, sample data only.</figcaption></figure>
     <div class="linkrow">
       <a href="https://script.google.com/macros/s/AKfycbzHNUi909nxPif1Gpfpl4By9EvtFGVqjY3y3FejZz4gV_1smsLaYyPyK8vL0eNP--ss/exec" rel="noopener">Open the live app</a>
       <span class="note">Demo sign-in: user <b>demo</b> · password <b>demo1234</b> — view-only, sample data.</span>
@@ -177,6 +183,8 @@ footer{margin-top:44px;color:var(--muted);font-size:.86rem;border-top:1px solid 
       <li>Animated captions positioned under the speaker's chin per shoot, studio-voice audio chain, color grading presets, and local AI background removal (RVM ONNX).</li>
       <li>Everything editable from Remotion Studio by a non-programmer, with a one-click start script.</li>
     </ul>
+    <figure class="shot tall"><img src="shot-reel.jpg" alt="A frame from a finished reel with animated Arabic captions" loading="lazy">
+      <figcaption>A frame from a finished reel — animated captions placed automatically under the speaker.</figcaption></figure>
     <div class="tools"><span>Claude Code</span><span>Remotion</span><span>React</span><span>Node.js</span><span>FFmpeg</span><span>whisper.cpp</span><span>ONNX</span></div>
   </div>
 
@@ -188,6 +196,8 @@ footer{margin-top:44px;color:var(--muted);font-size:.86rem;border-top:1px solid 
       <li>Every rule verified with real evidence: packet captures (pktmon), TLS/SNI probes and fresh-browser tests, not guesswork.</li>
       <li>Shipped as reusable products: a Windows utility ("Wills DNS", C#/.NET) for staff PCs, an interactive bilingual HTML implementation guide with 22 annotated screenshots, and a one-click technician bookmarklet that applies a JSON template to the router.</li>
     </ul>
+    <figure class="shot"><img src="shot-tenda.png" alt="The interactive bilingual implementation guide for router-level blocking" loading="lazy">
+      <figcaption>The interactive implementation guide — offline, bilingual, with per-client progress tracking.</figcaption></figure>
     <div class="tools"><span>Claude Code</span><span>Networking</span><span>DNS / TLS / QUIC</span><span>C# / .NET</span><span>PowerShell</span><span>pktmon</span></div>
   </div>
 
@@ -249,6 +259,8 @@ footer{margin-top:44px;color:var(--muted);font-size:.86rem;border-top:1px solid 
       <li>محرك عمولات: تارجت شهري حسب تاريخ التعيين، شرائح نسب مع اعتماد الإدارة وصورة إثبات للتحصيل، وشاشة كشف شهري.</li>
       <li>منشور لايف على جوجل عبر clasp CLI بإصدارات نشر موثقة، وتم توزيعه على الفريق بـ QR code، مع تشخيص وحل مشكلة حجب من جوجل بنقل النشر بين حسابين.</li>
     </ul>
+    <figure class="shot"><img src="shot-sales.png" alt="لوحة تحكم متابعة المبيعات ببيانات وهمية" loading="lazy">
+      <figcaption>لوحة تحكم المدير — من نسخة الاختبار المحلية ببيانات وهمية فقط.</figcaption></figure>
     <div class="linkrow">
       <a href="https://script.google.com/macros/s/AKfycbzHNUi909nxPif1Gpfpl4By9EvtFGVqjY3y3FejZz4gV_1smsLaYyPyK8vL0eNP--ss/exec" rel="noopener">فتح التطبيق اللايف</a>
       <span class="note">دخول تجريبي: اسم المستخدم <b>demo</b> · كلمة المرور <b>demo1234</b> — مشاهدة فقط ببيانات وهمية.</span>
@@ -299,6 +311,8 @@ footer{margin-top:44px;color:var(--muted);font-size:.86rem;border-top:1px solid 
       <li>كابشنز متحركة تحت ذقن المتحدث حسب كل تصوير، معالجة صوت استوديو، فلاتر تدريج ألوان، وقص خلفية بالـ AI محليًا (RVM ONNX).</li>
       <li>كل شيء قابل للتعديل من Remotion Studio لغير المبرمجين، مع ملف تشغيل بضغطة واحدة.</li>
     </ul>
+    <figure class="shot tall"><img src="shot-reel.jpg" alt="فريم من ريل جاهز بكابشنز عربية متحركة" loading="lazy">
+      <figcaption>فريم من ريل جاهز — الكابشنز المتحركة بتتحط أوتوماتيك تحت المتحدث.</figcaption></figure>
     <div class="tools"><span>Claude Code</span><span>Remotion</span><span>React</span><span>Node.js</span><span>FFmpeg</span><span>whisper.cpp</span><span>ONNX</span></div>
   </div>
 
@@ -310,6 +324,8 @@ footer{margin-top:44px;color:var(--muted);font-size:.86rem;border-top:1px solid 
       <li>كل قاعدة تم التحقق منها بدليل حقيقي: التقاط حزم (pktmon)، فحوص TLS/SNI، واختبارات متصفح نظيف — لا تخمين.</li>
       <li>خرجت كمنتجات قابلة لإعادة الاستخدام: أداة ويندوز «Wills DNS» (C#/.NET) لأجهزة الموظفين، دليل تنفيذ HTML تفاعلي ثنائي اللغة بـ 22 صورة شرح، وأداة Bookmarklet للفني تطبّق قالب JSON على الراوتر بضغطة.</li>
     </ul>
+    <figure class="shot"><img src="shot-tenda.png" alt="دليل التنفيذ التفاعلي ثنائي اللغة لحجب المنصات على الراوتر" loading="lazy">
+      <figcaption>دليل التنفيذ التفاعلي — أوفلاين، ثنائي اللغة، بمتابعة تقدم لكل عميل.</figcaption></figure>
     <div class="tools"><span>Claude Code</span><span>Networking</span><span>DNS / TLS / QUIC</span><span>C# / .NET</span><span>PowerShell</span><span>pktmon</span></div>
   </div>
 
